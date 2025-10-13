@@ -2,6 +2,7 @@
 
 import asyncio
 import json
+import os
 from typing import Any
 from urllib.parse import urlencode
 from urllib.request import urlopen
@@ -12,14 +13,17 @@ from aw_narrator.domain.models import TimeRange
 class ActivityWatchClient:
     """Client for connecting to ActivityWatch server."""
 
-    def __init__(self, base_url: str = "http://localhost:5600"):
+    def __init__(self, base_url: str = "http://localhost:5600", timeout: float | None = None):
         """Initialize the ActivityWatch client.
 
         Args:
             base_url: Base URL for the ActivityWatch server
+            timeout: Request timeout in seconds (default: 60)
         """
         self.base_url = base_url.rstrip("/")
-        self.timeout = 10.0
+        # Default to 60 seconds, or use environment variable, or use provided timeout
+        default_timeout = float(os.getenv("AW_CLIENT_TIMEOUT", "60.0"))
+        self.timeout = timeout if timeout is not None else default_timeout
 
     async def is_server_available(self) -> bool:
         """Check if the ActivityWatch server is available.

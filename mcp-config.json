@@ -1,0 +1,34 @@
+{
+  "mcpServers": {
+    "activitywatch-narrator": {
+      "comment": "Using uvx for isolated execution (recommended)",
+      "command": "uvx",
+      "args": [
+        "--from",
+        "/home/owner/CascadeProjects/activitywatch-narrator",
+        "aw-narrator-mcp"
+      ],
+      "env": {
+        "AW_MCP_ACTIVITYWATCH_URL": "http://localhost:5600",
+        "AW_MCP_KEEPALIVE_TIMEOUT": "600",
+        "AW_CLIENT_TIMEOUT": "120"
+      }
+    },
+    "activitywatch-narrator-python": {
+      "comment": "Alternative: Using Python module directly with increased timeouts for LMStudio",
+      "command": "python",
+      "args": [
+        "-m",
+        "aw_narrator.mcp"
+      ],
+      "cwd": "/home/owner/CascadeProjects/activitywatch-narrator",
+      "env": {
+        "AW_MCP_HOST": "127.0.0.1",
+        "AW_MCP_PORT": "8001",
+        "AW_MCP_ACTIVITYWATCH_URL": "http://localhost:5600",
+        "AW_MCP_KEEPALIVE_TIMEOUT": "600",
+        "AW_CLIENT_TIMEOUT": "120"
+      }
+    }
+  }
+}

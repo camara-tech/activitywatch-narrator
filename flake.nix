@@ -25,6 +25,9 @@
           python-dateutil
           rich
           tomli
+          fastapi
+          uvicorn
+          mcp
           typing-extensions
           
           # Development dependencies  
@@ -65,6 +68,9 @@
             rich
             tomli
             typing-extensions
+            fastapi
+            uvicorn
+            mcp
           ];
 
           checkInputs = with pythonPackages; [

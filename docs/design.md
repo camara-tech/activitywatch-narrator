@@ -283,6 +283,8 @@ The core library design enables easy MCP server integration:
 - Async-first design maps well to MCP protocols
 - Pure functions can be exposed as MCP tools
 - Configuration system supports server deployment
+- Initial server lives in `aw_narrator/mcp/server.py`, exposing ActivityWatch-backed tools via FastAPI/`FastMCP`
+- CLI entry point (`python -m aw_narrator.mcp`) mounts the MCP server with uvicorn for local development
 
 ### Extensibility Points
 - **LLM Providers**: Protocol-based design allows easy addition of new providers
